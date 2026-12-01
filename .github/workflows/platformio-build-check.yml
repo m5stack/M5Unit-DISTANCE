@@ -69,7 +69,7 @@ jobs:
           - UnitUltraSonicIO
 
         board:
-          # Reduced from 19 to 5 boards: one per compile config (chip arch x platform).
+          # Reduced from 20 to 6 boards: one per compile config (chip arch x platform).
           # The other boards differ only in the variant header, so the library code compiles the same.
           - Core
 #          - Core2  # ESP32: represented by Core
@@ -90,6 +90,7 @@ jobs:
 #          - Cardputer  # ESP32-S3: represented by CoreS3
           - Tab5
 #          - NessoN1  # ESP32-C6: represented by NanoC6
+          - ToughC5  # ESP32-C5
 
         framework:
           - Arduino
@@ -109,35 +110,41 @@ jobs:
 #            board: NessoN1
 #            framework: Arduino
 #            espressif32: latest
-          # ViaPaHub (UnitUltraSonicI2C through UnitPaHub): one board per chip
+          # ViaPaHub (UnitUltraSonicI2C through UnitPaHub): the representative board only. It adds only the example and the
+          # M5Unit-HUB sources to the build; the library and the wiring helper are built per chip by PlotToSerial.
           - example: ViaPaHub
             unit: UnitUltraSonicI2C
             board: Core
             framework: Arduino
             espressif32: latest
-          - example: ViaPaHub
-            unit: UnitUltraSonicI2C
-            board: CoreS3
-            framework: Arduino
-            espressif32: latest
-          - example: ViaPaHub
-            unit: UnitUltraSonicI2C
-            board: NanoC6
-            framework: Arduino
-            espressif32: latest
-          - example: ViaPaHub
-            unit: UnitUltraSonicI2C
-            board: NanoH2
-            framework: Arduino
-            espressif32: latest
-          - example: ViaPaHub
-            unit: UnitUltraSonicI2C
-            board: Tab5
-            framework: Arduino
-            espressif32: latest
-#          - example: ViaPaHub  # ESP32-C6: represented by NanoC6
+#          - example: ViaPaHub  # Hub sources per chip are built by the M5Unit-HUB CI
+#            unit: UnitUltraSonicI2C
+#            board: CoreS3
+#            framework: Arduino
+#            espressif32: latest
+#          - example: ViaPaHub  # Hub sources per chip are built by the M5Unit-HUB CI
+#            unit: UnitUltraSonicI2C
+#            board: NanoC6
+#            framework: Arduino
+#            espressif32: latest
+#          - example: ViaPaHub  # Hub sources per chip are built by the M5Unit-HUB CI
+#            unit: UnitUltraSonicI2C
+#            board: NanoH2
+#            framework: Arduino
+#            espressif32: latest
+#          - example: ViaPaHub  # Hub sources per chip are built by the M5Unit-HUB CI
+#            unit: UnitUltraSonicI2C
+#            board: Tab5
+#            framework: Arduino
+#            espressif32: latest
+#          - example: ViaPaHub  # Hub sources per chip are built by the M5Unit-HUB CI
 #            unit: UnitUltraSonicI2C
 #            board: NessoN1
+#            framework: Arduino
+#            espressif32: latest
+#          - example: ViaPaHub  # Hub sources per chip are built by the M5Unit-HUB CI
+#            unit: UnitUltraSonicI2C
+#            board: ToughC5
 #            framework: Arduino
 #            espressif32: latest
 

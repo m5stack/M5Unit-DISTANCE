@@ -64,7 +64,7 @@ jobs:
           - PlotToSerial
 
         board:
-          # Reduced from 24 to 9 boards: one per chip, plus the S3 boards with their own PSRAM / flash / USB build properties.
+          # Reduced from 25 to 10 boards: one per chip, plus the S3 boards with their own PSRAM / flash / USB build properties.
           # The other boards differ only in the variant header, so the library code compiles the same.
 #          - arduino_nesso_n1  # ESP32-C6: represented by m5stack_nano_c6
 #          - m5stack_atom  # ESP32: represented by m5stack_core
@@ -98,6 +98,7 @@ jobs:
           - m5stack_tab5
 #          - m5stack_timer_cam
 #          - m5stack_tough
+          - m5stack_toughc5  # ESP32-C5 (only m5stack:esp32 carries this FQBN)
 #          - m5stack_unit_c6l
 #          - m5stack_unit_cam
 #          - m5stack_unit_cams3
@@ -125,7 +126,8 @@ jobs:
             archi: esp32
             board: m5stack_core
             build-properties: ""
-          # ViaPaHub (UnitUltraSonicI2C through UnitPaHub): one board per chip
+          # ViaPaHub (UnitUltraSonicI2C through UnitPaHub): the representative board only. It adds only the example and the
+          # M5Unit-HUB sources to the build; the library and the wiring helper are built per chip by PlotToSerial.
           - unit: UnitUltraSonic
             sketch: ViaPaHub
             platform-url: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json
@@ -134,38 +136,46 @@ jobs:
             archi: esp32
             board: m5stack_core
             build-properties: ""
-          - unit: UnitUltraSonic
-            sketch: ViaPaHub
-            platform-url: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json
-            platform-version: 3.3.10
-            platform: m5stack
-            archi: esp32
-            board: m5stack_cores3
-            build-properties: ""
-          - unit: UnitUltraSonic
-            sketch: ViaPaHub
-            platform-url: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json
-            platform-version: 3.3.10
-            platform: m5stack
-            archi: esp32
-            board: m5stack_nano_c6
-            build-properties: ""
-          - unit: UnitUltraSonic
-            sketch: ViaPaHub
-            platform-url: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json
-            platform-version: 3.3.10
-            platform: m5stack
-            archi: esp32
-            board: m5stack_nano_h2
-            build-properties: ""
-          - unit: UnitUltraSonic
-            sketch: ViaPaHub
-            platform-url: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json
-            platform-version: 3.3.10
-            platform: m5stack
-            archi: esp32
-            board: m5stack_tab5
-            build-properties: ""
+#          - unit: UnitUltraSonic  # Hub sources per chip are built by the M5Unit-HUB CI
+#            sketch: ViaPaHub
+#            platform-url: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json
+#            platform-version: 3.3.10
+#            platform: m5stack
+#            archi: esp32
+#            board: m5stack_cores3
+#            build-properties: ""
+#          - unit: UnitUltraSonic  # Hub sources per chip are built by the M5Unit-HUB CI
+#            sketch: ViaPaHub
+#            platform-url: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json
+#            platform-version: 3.3.10
+#            platform: m5stack
+#            archi: esp32
+#            board: m5stack_nano_c6
+#            build-properties: ""
+#          - unit: UnitUltraSonic  # Hub sources per chip are built by the M5Unit-HUB CI
+#            sketch: ViaPaHub
+#            platform-url: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json
+#            platform-version: 3.3.10
+#            platform: m5stack
+#            archi: esp32
+#            board: m5stack_nano_h2
+#            build-properties: ""
+#          - unit: UnitUltraSonic  # Hub sources per chip are built by the M5Unit-HUB CI
+#            sketch: ViaPaHub
+#            platform-url: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json
+#            platform-version: 3.3.10
+#            platform: m5stack
+#            archi: esp32
+#            board: m5stack_tab5
+#            build-properties: ""
+#          - unit: UnitUltraSonic  # Hub sources per chip are built by the M5Unit-HUB CI
+#            sketch: ViaPaHub
+#            platform-url: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json
+#            platform-version: 3.3.10
+#            platform: m5stack
+#            archi: esp32
+#            board: m5stack_toughc5
+#            build-properties: ""
 
     steps:
       - name: Checkout
